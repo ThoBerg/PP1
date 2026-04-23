@@ -52,7 +52,8 @@ A **commit** is a saved snapshot of your work.
 
 ---
 
-Add a meaningful comment about what you did and how long it took.
+Add a meaningful comment about what you did and how long it took. 
+"Die README von PP1 gelesen und hoffentlich auch verstanden, bearbeitungszeit liegt bei ca. 80 Minuten"
 
 ### Step 3: Submit for Review
 If you get stuck, visit the discussions forum:
@@ -71,16 +72,33 @@ Fill out the following table, mapping decimal numbers `0` through `15` to their 
 |---------|------------------------|
 | 0       | 0000                   |
 | 1       | 0001                   |
-| ...     | ...                    |
-| 15      | ????                   |
+| 2       | 0010                   |
+| 3       | 0011                   |
+| 4       | 0100                   |
+| 5       | 0101                   |
+| 6       | 0110                   |
+| 7       | 0111                   |
+| 8       | 1000                   |
+| 9       | 1001                   |
+| 10      | 1010                   |
+| 11      | 1011                   |
+| 12      | 1100                   |
+| 13      | 1101                   |
+| 14      | 1110                   |
+| 15      | 1111                   |
 
 **How many binary digits (bits) are needed?**
 
-Explain how to calculate the number of bits required:
-<details>
-<summary>Your Answer</summary>
-Erase this text and write your answer here!
-</details>
+Um die Anzahl der benötigten Bits zu bestimmen, überlegt man, wie viele verschiedene Werte dargestellt werden müssen. 
+Für n Bits gilt: Mit n Bits kann man 2^n verschiedene Zustände darstellen.
+
+Beispiel: Für die Dezimalzahlen 0 bis 15 benötigt man 16 verschiedene Zustände.
+Man sucht also das kleinste n, für das 2^n ≥ 16 gilt.
+
+2^3 = 8  → zu wenig
+2^4 = 16 → ausreichend
+
+Daher werden 4 Bits benötigt, um alle Werte von 0 bis 15 darzustellen.
 
 ---
 
@@ -107,13 +125,25 @@ Refer to the truth table of a 1-bit full adder:
 #### Your Task
 Create a truth table for a **2-bit adder** without carry-in. What are the possible inputs and outputs?
 
->   Your
->
->   table
->
->   goes
->
->   here!
+| A1 A0 | B1 B0 | Decimal A | Decimal B | Sum (Decimal) | C_out | S1 S0 |
+|-------|--------|------------|------------|----------------|--------|--------|
+| 00    | 00     | 0          | 0          | 0              | 0      | 00     |
+| 00    | 01     | 0          | 1          | 1              | 0      | 01     |
+| 00    | 10     | 0          | 2          | 2              | 0      | 10     |
+| 00    | 11     | 0          | 3          | 3              | 0      | 11     |
+| 01    | 00     | 1          | 0          | 1              | 0      | 01     |
+| 01    | 01     | 1          | 1          | 2              | 0      | 10     |
+| 01    | 10     | 1          | 2          | 3              | 0      | 11     |
+| 01    | 11     | 1          | 3          | 4              | 0      | 100 → C_out=1, S1S0=00 |
+| 10    | 00     | 2          | 0          | 2              | 0      | 10     |
+| 10    | 01     | 2          | 1          | 3              | 0      | 11     |
+| 10    | 10     | 2          | 2          | 4              | 0      | 100 → C_out=1, S1S0=00 |
+| 10    | 11     | 2          | 3          | 5              | 0      | 101 → C_out=1, S1S0=01 |
+| 11    | 00     | 3          | 0          | 3              | 0      | 11     |
+| 11    | 01     | 3          | 1          | 4              | 0      | 100 → C_out=1, S1S0=00 |
+| 11    | 10     | 3          | 2          | 5              | 0      | 101 → C_out=1, S1S0=01 |
+| 11    | 11     | 3          | 3          | 6              | 0      | 110 → C_out=1, S1S0=10 |
+
 
 ---
 
@@ -128,11 +158,11 @@ Use the [K-Map method](https://github.com/STEMgraph/4b957490-badf-4264-b9f2-1b5a
 <details>
 <summary>The final functions</summary>
 
-Q<sub>0</sub> = .......
+Q<sub>0</sub> = A<sub>0</sub> XOR B<sub>0</sub>
 
-Q<sub>1</sub> = .......
+Q<sub>1</sub> = A<sub>1</sub> XOR B<sub>1</sub> XOR (A<sub>0</sub> AND B<sub>0</sub>)
 
-C<sub>out</sub> = .......
+C<sub>out</sub> = (A<sub>1</sub> AND B<sub>1</sub>) OR (A<sub>1</sub> AND A<sub>0</sub> AND B<sub>0</sub>) OR (B<sub>1</sub> AND A<sub>0</sub> AND B<sub>0</sub>)
 
 </details>
 
@@ -144,6 +174,13 @@ Using your Boolean equations, build a logic network in [CircuitVerse](https://ci
 <details>
 <summary>Your solution</summary>
 A share link to your solution goes here: <a href=".................">Link!</a>
+
+Beim Anlegen eines Accounts auf CircuitVerse kam es leider zu Serverproblemen, sodass ich mich zeitweise nicht registrieren bzw. anmelden konnte.
+
+
+<img width="1411" height="596" alt="grafik" src="https://github.com/user-attachments/assets/668fbe0b-bf64-4cce-a4f7-73408156417f" />
+
+   
 </details>
 
 ---
